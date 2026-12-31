@@ -1,0 +1,10 @@
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Unzip archive to root
+        run: unzip -o ice-client-template-1.21.1.zip -d .
+        
