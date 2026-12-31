@@ -1,12 +1,20 @@
-# Source - https://stackoverflow.com/a/66150675
-# Posted by DannyB, modified by community. See post 'Timeline' for change history
-# Retrieved 2026-12-31, License - CC BY-SA 4.0
+name: Unzip to root
 
-steps:
-- name: Checkout code
-  uses: actions/checkout@v2
+on: workflow_dispatch
 
-- name: Extract some files
-  run: 7z x ice-client-template-1.21.1.zip
+permissions:
+  contents: write
 
-# ...
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o 'ice-client-template-1.21.1.zip'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git reset -q -- .github/workflows
+          git commit -m "Extract zip"
+          git push
